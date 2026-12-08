@@ -2,28 +2,28 @@
 class Reel < Formula
   desc "Turn short .reel scripts into explainer videos"
   homepage "https://github.com/nessalabs/nessa-video"
-  version "0.7.1"
+  version "0.8.0"
   license "GPL-2.0-or-later"
 
   on_macos do
     on_arm do
-      url "https://github.com/nessalabs/nessa-video/releases/download/v0.7.1/reel-v0.7.1-darwin-arm64.tar.gz"
-      sha256 "061970eae24ef703f585c56d5d3f14e20e2d5ac102b26b07cad043818690a90b"
+      url "https://github.com/nessalabs/nessa-video/releases/download/v0.8.0/reel-v0.8.0-darwin-arm64.tar.gz"
+      sha256 "9e53457b13dea4121ce617bef8d0dd5b6b498713def70961997d2f0a3526fadf"
     end
     on_intel do
-      url "https://github.com/nessalabs/nessa-video/releases/download/v0.7.1/reel-v0.7.1-darwin-amd64.tar.gz"
-      sha256 "3424052a9b2be1a885bcfb82e31c12da25a6738a58aa8726e8f5f1c23ab5e640"
+      url "https://github.com/nessalabs/nessa-video/releases/download/v0.8.0/reel-v0.8.0-darwin-amd64.tar.gz"
+      sha256 "810e1dd621c5a287139076d943098d87648de916bbd8150b1578ed9a440861aa"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/nessalabs/nessa-video/releases/download/v0.7.1/reel-v0.7.1-linux-arm64.tar.gz"
-      sha256 "3299862f4a4417bc83f5a0e3240a7bb96a3aff0ea850b4998b2987e2b3a7a3a0"
+      url "https://github.com/nessalabs/nessa-video/releases/download/v0.8.0/reel-v0.8.0-linux-arm64.tar.gz"
+      sha256 "16a8955c28bff10f22f2e04ed504e7f8a80ca0f7f4434285976b31bba6f74d15"
     end
     on_intel do
-      url "https://github.com/nessalabs/nessa-video/releases/download/v0.7.1/reel-v0.7.1-linux-amd64.tar.gz"
-      sha256 "ba4bc20d6ed8b845546d82a50e9e87ee88ab37ca89e7d932a78c188a6cb2f5b8"
+      url "https://github.com/nessalabs/nessa-video/releases/download/v0.8.0/reel-v0.8.0-linux-amd64.tar.gz"
+      sha256 "91485cb85ac1094fcf88a8a05a7fa79f7e406e0043330b66257ce4c5e12c7f88"
     end
   end
 
