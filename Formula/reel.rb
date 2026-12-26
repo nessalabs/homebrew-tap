@@ -2,37 +2,62 @@
 class Reel < Formula
   desc "Turn short .reel scripts into explainer videos"
   homepage "https://github.com/nessalabs/nessa-video"
-  version "0.8.0"
+  version "0.9.2"
   license "GPL-2.0-or-later"
 
   on_macos do
     on_arm do
-      url "https://github.com/nessalabs/nessa-video/releases/download/v0.8.0/reel-v0.8.0-darwin-arm64.tar.gz"
-      sha256 "9e53457b13dea4121ce617bef8d0dd5b6b498713def70961997d2f0a3526fadf"
+      url "https://github.com/nessalabs/nessa-video/releases/download/v0.9.2/reel-v0.9.2-darwin-arm64.tar.gz"
+      sha256 "5313da8b758a0c0337e89a07d1f577fd8a8cfa6a7cd42a5c33584b1d05a9fb04"
+
+      resource "elevenlabs" do
+        url "https://github.com/elevenlabs/cli/releases/download/v1.21.0/elevenlabs-cli-aarch64-apple-darwin.tar.gz"
+        sha256 "eb953770854c86305f3cbf37f450e3a960a9fa52a8904d7a50cb27d62f014361"
+      end
     end
     on_intel do
-      url "https://github.com/nessalabs/nessa-video/releases/download/v0.8.0/reel-v0.8.0-darwin-amd64.tar.gz"
-      sha256 "810e1dd621c5a287139076d943098d87648de916bbd8150b1578ed9a440861aa"
+      url "https://github.com/nessalabs/nessa-video/releases/download/v0.9.2/reel-v0.9.2-darwin-amd64.tar.gz"
+      sha256 "464c9290f1503118cde3de3d9883a419754ea25cbc67182c9123bd627110b460"
+
+      resource "elevenlabs" do
+        url "https://github.com/elevenlabs/cli/releases/download/v1.21.0/elevenlabs-cli-x86_64-apple-darwin.tar.gz"
+        sha256 "046b97a5abb33a7bd28a9db131de618bb13b3a48c546d4ff7cb93fd0b6e183d0"
+      end
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/nessalabs/nessa-video/releases/download/v0.8.0/reel-v0.8.0-linux-arm64.tar.gz"
-      sha256 "16a8955c28bff10f22f2e04ed504e7f8a80ca0f7f4434285976b31bba6f74d15"
+      url "https://github.com/nessalabs/nessa-video/releases/download/v0.9.2/reel-v0.9.2-linux-arm64.tar.gz"
+      sha256 "4b640e2442ba6612b690ec27bb47db1d3e51de7e8ee32e08501dee9c489ac3f8"
+
+      resource "elevenlabs" do
+        url "https://github.com/elevenlabs/cli/releases/download/v1.21.0/elevenlabs-cli-aarch64-unknown-linux-gnu.tar.gz"
+        sha256 "41d2da2e5289a1e56dc11e502cae6e40cafbfcb94e80325842f5bc858588a4bd"
+      end
     end
     on_intel do
-      url "https://github.com/nessalabs/nessa-video/releases/download/v0.8.0/reel-v0.8.0-linux-amd64.tar.gz"
-      sha256 "91485cb85ac1094fcf88a8a05a7fa79f7e406e0043330b66257ce4c5e12c7f88"
+      url "https://github.com/nessalabs/nessa-video/releases/download/v0.9.2/reel-v0.9.2-linux-amd64.tar.gz"
+      sha256 "5b90c9ad30a277a484e070bbde56cd3625ab31a0ab680b0e82d6b2aa1483db78"
+
+      resource "elevenlabs" do
+        url "https://github.com/elevenlabs/cli/releases/download/v1.21.0/elevenlabs-cli-x86_64-unknown-linux-gnu.tar.gz"
+        sha256 "0e57b6683dee7cfc6e363ac98167d2321097c677dba91cd1868f3d2068d3fd30"
+      end
     end
   end
 
   def install
     bin.install "reel"
+    resource("elevenlabs").stage do
+      libexec.install "elevenlabs"
+      doc.install "LICENSE" => "LICENSE-elevenlabs"
+    end
     doc.install "README.md", "THIRD_PARTY_NOTICES.md"
   end
 
   test do
+    assert_match "elevenlabs", shell_output("#{libexec}/elevenlabs --version")
     assert_match version.to_s, shell_output("#{bin}/reel version")
   end
 end
